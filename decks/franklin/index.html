@@ -34,10 +34,11 @@ section.sc{position:relative;min-height:100vh;min-height:100svh;scroll-snap-alig
 .confid{margin-left:auto;font:700 11px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(6,20,13,.7)}
 .dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
 .dots a{width:10px;height:10px;border-radius:50%;background:rgba(241,244,234,.25);display:block}.dots a.on{background:var(--lime);transform:scale(1.4)}
-@media(max-width:720px){.lock .crestsm,.confid{display:none}.dots{display:none}}
+.lock .crestbig{width:auto;height:72px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}.lock .flsm{width:auto;height:16px}
+@media(max-width:720px){.lock .crestbig{height:54px}.confid{display:none}.dots{display:none}}
 </style>
 <header class="top">
- <div class="lock"><span class="fw">Franklin</span><span class="x">×</span><img class="crestsm" src="crest.webp" alt="Leap Hyderabad Open crest"><span class="x">×</span><img src="rq-logo.svg" alt="RallyQ logo"><span class="wm">RallyQ</span></div>
+ <div class="lock"><img class="crestbig" src="crest.webp" alt="Leap Hyderabad Open"><span class="x">×</span><img class="flsm" src="https://franklinsports.com/media/wysiwyg/Brand-Assets/Franklin-Logo-White/FranklinLogo-White.png" alt="Franklin"><span class="x">×</span><img src="rq-logo.svg" alt="RallyQ logo"><span class="wm">RallyQ</span></div>
  <span class="confid">Prepared for Franklin Sports · Confidential</span>
 </header>
 
@@ -58,7 +59,9 @@ section.sc{position:relative;min-height:100vh;min-height:100svh;scroll-snap-alig
 #f1 .row p{margin:0;font-size:clamp(17px,1.5vw,21px);color:#DCE7DF;max-width:46ch}
 .btn2{border:0;border-radius:999px;background:var(--lime);color:var(--night);font:800 15px 'DM Sans';padding:12px 20px;min-height:46px;cursor:pointer}
 .btn2.gh{background:rgba(6,20,13,.75);color:var(--chalk);border:1px solid var(--line)}
-.flogo{display:block;height:clamp(54px,min(9vw,15vh),150px);width:auto;margin:4px 0 14px}
+.f1crest{display:block;height:clamp(120px,26vh,260px);width:auto;margin:0 0 10px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.f6crest{display:block;height:clamp(110px,22vh,220px);width:auto;margin:0 0 6px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.flogo{display:block;height:clamp(36px,min(6vw,9vh),90px);width:auto;margin:4px 0 14px}
 .fpb{display:block;height:clamp(22px,3vh,34px);width:auto;margin:0 0 14px}
 .x40logo{display:block;height:clamp(70px,min(10vw,17vh),170px);width:auto;margin-top:8px}
 .fpbs{height:22px!important;width:auto}
@@ -66,7 +69,7 @@ section.sc{position:relative;min-height:100vh;min-height:100svh;scroll-snap-alig
 <section class="sc" id="f1" data-n="Wheels down">
  <video id="film" src="wheels-down.mp4" poster="wd-poster.jpg" muted playsinline autoplay preload="auto" aria-label="Film: Franklin X-40 flies from Boston to Hyderabad for the Leap Hyderabad Open"></video><div class="sh"></div>
  <div class="in">
-  <div class="pass rv"><span>FLIGHT<b>FX 040</b></span><span>BOS → HYD<b>26 JAN 2027</b></span><span class="l">GATE<b>COURT 1</b></span></div>
+  <img class="f1crest rv" src="crest.webp" alt="Leap Hyderabad Open · 26 Jan 2027"><div class="pass rv"><span>FLIGHT<b>FX 040</b></span><span>BOS → HYD<b>26 JAN 2027</b></span><span class="l">GATE<b>COURT 1</b></span></div>
   <h1 class="D rv d1"><img class="flogo" src="https://franklinsports.com/media/wysiwyg/Brand-Assets/Franklin-Logo-White/FranklinLogo-White.png" alt="Franklin"><span class="lime">Hyderabad is ready.</span></h1>
   <div class="row rv d2">
    <p>A proposal to make the Franklin X-40 the ball of Hyderabad’s Republic Day open: 300–400 grassroots players, 24 clubs, every rally on record.</p>
@@ -533,7 +536,7 @@ section.sc{position:relative;min-height:100vh;min-height:100svh;scroll-snap-alig
 <section class="sc" id="f6" data-n="Wheels down">
  <div class="bg" role="img" aria-label="Franklin and Leap partner lock-up from the film"></div><div class="sh"></div>
  <div class="in">
-  <p class="k rv">Now arriving · Tue 26 Jan 2027 · CrossCourt, Hyderabad</p>
+  <img class="f6crest rv" src="crest.webp" alt="Leap Hyderabad Open"><p class="k rv">Now arriving · Tue 26 Jan 2027 · CrossCourt, Hyderabad</p>
   <h2 class="D rv d1">Wheels down.<span class="d">26.01.27</span></h2>
   <div class="steps">
    <div class="rv d2"><b>This week</b><p>A 20-minute call: Franklin, Leap and RallyQ agree the option and quantities.</p></div>
