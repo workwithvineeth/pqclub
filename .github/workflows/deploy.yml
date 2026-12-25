@@ -60,7 +60,8 @@ jobs:
         run: |
           npm ci
           npm test
-          npm run build:club
+          # The new site and Razorpay. To go back: put the old commit in club-ref and remove these two switches.
+          VITE_NEW_SITE=on VITE_RAZORPAY_LIVE=on npm run build:club
 
       - name: Event link-preview pages
         working-directory: club-src
