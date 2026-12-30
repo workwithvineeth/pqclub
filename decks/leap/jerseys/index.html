@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAP Hyderabad Open jerseys</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="See the player and official jerseys in 3D. Turn them, zoom in and check every logo.">
+<meta property="og:title" content="LEAP Hyderabad Open jerseys">
+<meta property="og:description" content="See the player and official jerseys in 3D. Turn them, zoom in and check every logo.">
+<meta property="og:image" content="https://rallyq.in/leap/jerseys/preview.jpg">
+<meta property="og:url" content="https://rallyq.in/leap/jerseys/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E4635">
+<style>
+@font-face{font-family:Lexend;src:url(lib/lexend.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:AT;src:url(lib/archivo-tight.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--night:#06140D;--ball:#D9F24A;--chalk:#F1F4EA;--mut:#B4C7BB}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1E4635;color:var(--chalk);font-family:Lexend,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+canvas{display:block;outline:none;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 20px;pointer-events:none}
+header>*{pointer-events:auto}
+header i{font-style:normal;white-space:nowrap}header img{height:28px;display:block}
+header span{font:600 14px Lexend,sans-serif;color:var(--mut)}
+.kits{position:fixed;left:16px;top:74px;display:flex;flex-direction:column;gap:8px;width:220px}
+.kit{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:0;background:rgba(8,26,18,.88);color:var(--chalk);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(241,244,234,.14);font:600 15px Lexend,sans-serif}
+.kit[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ball)}
+.sw{width:28px;height:28px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(241,244,234,.3)}
+.kit small{display:block;font:500 12px Lexend,sans-serif;color:var(--mut)}
+button:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.spec{position:fixed;right:16px;top:74px;width:320px;max-height:calc(100% - 170px);overflow:auto;padding:18px;border-radius:18px;background:rgba(8,26,18,.9);box-shadow:inset 0 0 0 1px rgba(241,244,234,.14)}
+.spec h1{margin:0 0 4px;font:900 38px/1 AT,sans-serif}
+.spec p{margin:10px 0;color:#D5E3D8;font-size:14px;line-height:1.45}
+.spec dl{display:grid;grid-template-columns:72px 1fr;gap:9px 12px;margin:14px 0 0;font-size:13.5px;line-height:1.4}
+.spec dt{font-weight:700;color:var(--mut)}
+.spec dd{margin:0}
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px;border-radius:16px;background:rgba(8,26,18,.9);box-shadow:inset 0 0 0 1px rgba(241,244,234,.14);width:max-content;max-width:calc(100% - 16px)}
+.ctl{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#17382B;color:var(--chalk);font:700 14px Lexend,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(241,244,234,.14)}
+.ctl[aria-pressed=true]{background:var(--ball);color:#0B2418;box-shadow:none}
+#specBtn{margin-left:auto;display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#1E4635;font:600 16px Lexend,sans-serif;color:var(--mut);z-index:9}
+@media (max-width:1180px){
+  header{padding:12px}
+  header span{font-size:12px;line-height:1.35;white-space:nowrap}header i{display:block}.spec{background:#081A12}
+  #specBtn{display:block}
+  .kits{top:68px;left:8px;right:8px;width:auto;max-width:480px;flex-direction:row}
+  .kit{flex:1;min-width:0;padding:8px 10px;font-size:14px}
+  .spec{display:none}
+  .spec.open{display:block;left:8px;right:8px;width:auto;max-width:480px;top:134px;max-height:48%;z-index:3}
+  .bar{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px;padding:6px}
+  .ctl{padding:0 12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage" role="img" aria-label="3D jersey. Drag to turn, scroll or pinch to zoom."></div>
+<div id="load">Loading jerseys</div>
+<header><img src="tex/rallyq.png" alt="RallyQ"><span>LEAP Hyderabad Open <i>26 January 2027</i></span><button class="ctl" id="specBtn" aria-expanded="false" aria-controls="spec">Details</button></header>
+<nav class="kits" aria-label="Jerseys" id="kits"></nav>
+<aside class="spec" id="spec" aria-live="polite"></aside>
+<div class="bar" role="toolbar" aria-label="View">
+  <button class="ctl" data-view="front">Front</button>
+  <button class="ctl" data-view="back">Back</button>
+  <button class="ctl" data-view="side">Side</button>
+  <button class="ctl" data-view="chest">Chest</button>
+  <button class="ctl" data-view="sleeve">Sleeve</button>
+  <button class="ctl" data-view="name">Back detail</button>
+  <button class="ctl" data-view="court" id="courtView">Court close-up</button>
+  <button class="ctl" id="spinBtn" aria-pressed="true">Spin</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './lib/OrbitControls.js';
+const LOGOS = [['Front','RallyQ, Franklin and the LEAP badge'],['Sleeves','CrossCourt Sports and Telangana Pickleball Association']];const BACK = 'LEAP HYDERABAD OPEN, ';
+const KITS = [
+  { key:'climb', court:true, name:'The Climb', sub:'Players', sw:'linear-gradient(135deg,#FF7A1C 0 30%,#fff 30% 60%,#0A7A44 60%)', inner:'#D9DDD8',
+    blurb:'Green steps climb from the hip to the shoulder. Saffron steps come down the other side.',
+    rows:[['Body','White, with woven green and saffron blocks'],['Collar','Black V, saffron edge'],...LOGOS,['Back',BACK + 'player name and number']] },
+  { key:'powder', name:'Black Powder', sub:'Officials', sw:'linear-gradient(135deg,#0A0D0C 0 40%,#FF7A1C 40% 60%,#fff 60% 78%,#138A3E 78%)', inner:'#1A1F1D',
+    blurb:'Saffron, white and green powder bursts across a black shirt.',
+    rows:[['Body','Black, with a tricolour powder burst'],['Collar','Black V, saffron edge'],...LOGOS,['Back',BACK + 'then OFFICIAL in place of a name and number']] },
+];
+const $ = id => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+$('stage').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1E4635');
+const camera = new THREE.PerspectiveCamera(32, 1, .05, 60); camera.position.set(-1, .3, 4.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 1.1; controls.autoRotate = true; controls.autoRotateSpeed = 1.8;
+scene.add(new THREE.HemisphereLight('#ffffff', '#9db3a6', 2.3));
+for (const [x, y, z, i] of [[2.5, 3, 4, 1.25], [-2.5, 3, -4, 1.25], [-4, 1, 1, .4], [4, 1, -1, .4]]) { const l = new THREE.DirectionalLight('#fff', i); l.position.set(x, y, z); scene.add(l); }
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1.7, 64), new THREE.MeshBasicMaterial({ color:'#183B2C' })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.2; scene.add(floor);
+const ring = new THREE.Mesh(new THREE.RingGeometry(1.67, 1.7, 96), new THREE.MeshBasicMaterial({ color:'#D9F24A', transparent:true, opacity:.4 })); ring.rotation.x = -Math.PI / 2; ring.position.y = -1.195; scene.add(ring);
+
+const loader = new THREE.TextureLoader(), cache = {};
+const tex = n => cache[n] ??= Object.assign(loader.load('tex/' + n + '.webp'), { colorSpace: THREE.SRGBColorSpace, anisotropy: renderer.capabilities.getMaxAnisotropy() });
+const shirt = new THREE.Group(); scene.add(shirt);
+const mat = () => new THREE.MeshStandardMaterial({ roughness:.86, side:THREE.FrontSide });
+const mf = mat(), mb = mat(), inner = new THREE.MeshStandardMaterial({ roughness:1, side:THREE.BackSide });
+const raw = (s, T) => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new T(a.buffer); };
+let current = 0, court = true;
+function show(i) {
+  current = i; const k = KITS[i], c = court && k.court; $('courtView').hidden = !k.court;
+  mf.map = tex(k.key + '-front'); mb.map = tex(k.key + '-back'); mf.needsUpdate = mb.needsUpdate = true; inner.color.set(k.inner);
+  [...$('kits').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('spec').innerHTML = `<h1>${k.name}</h1><p>${k.blurb}</p><dl>${(c ? [['Court', 'A pickleball court rising from the bottom edge, with a saffron net line']] : []).concat(k.rows).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+}
+KITS.forEach((k, i) => { const b = document.createElement('button'); b.className = 'kit'; b.innerHTML = `<span class="sw" style="background:${k.sw}"></span><span>${k.name}<small>${k.sub}</small></span>`; b.onclick = () => show(i); $('kits').appendChild(b);  tex(k.key + '-front'); tex(k.key + '-back'); });
+
+// views: camera direction, share of the full distance, target
+const VIEWS = { front:[[0,.04,1],1,[0,0,0]], back:[[0,.04,-1],1,[0,0,0]], side:[[1,.08,.32],1,[0,0,0]], chest:[[.05,.05,1],.52,[0,.33,.2]], sleeve:[[-.85,.15,.75],.42,[-.68,.42,0]], court:[[0,.02,1],.6,[0,-.55,.2]], name:[[0,.04,-1],.62,[0,.36,-.2]] };
+let dist = 4.6, tween = null, wide = null;
+const spin = v => { controls.autoRotate = v; $('spinBtn').setAttribute('aria-pressed', v); };
+function go(v, now) { const [d, s, t] = VIEWS[v], q1 = new THREE.Vector3(...t); spin(false);
+  tween = { t0: performance.now() - (now ? 9999 : 0), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...d).normalize().multiplyScalar(dist * s).add(q1), q1 }; }
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => go(b.dataset.view));
+$('spinBtn').onclick = () => { const on = !controls.autoRotate; if (on) { const p = camera.position.clone().sub(controls.target).setY(.3).normalize().multiplyScalar(dist); tween = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: p, q1: new THREE.Vector3() }; } spin(on); };
+$('specBtn').onclick = () => $('specBtn').setAttribute('aria-expanded', $('spec').classList.toggle('open'));
+renderer.domElement.addEventListener('pointerdown', () => { tween = null; });
+function size() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h;
+  const t = Math.tan(16 * Math.PI / 180); dist = Math.max(4.7, 1.02 / (t * w / h) + .35);
+  const big = w > 1180; if (w > h) { dist = Math.max(5.3, dist); camera.setViewOffset(w, h, big ? 50 : 0, big ? 30 : -14, w, h); } else camera.clearViewOffset(); controls.maxDistance = dist * 1.4; camera.updateProjectionMatrix();
+  if (wide !== w) { const d = camera.position.clone().sub(controls.target).normalize(); controls.target.set(0, 0, 0); camera.position.copy(d.multiplyScalar(dist)); wide = w; }
+}
+addEventListener('resize', size); size(); show(0);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { spin(false); go('front', true); }
+
+THREE.DefaultLoadingManager.onLoad = () => $('load')?.remove();
+fetch('shirt.json').then(r => r.json()).then(d => {
+  for (const [s, m] of [['f', mf], ['b', mb]]) {
+    const g = new THREE.BufferGeometry(), p = raw(d[s].p, Int16Array), v = new Float32Array(p.length); for (let i = 0; i < p.length; i++) v[i] = p[i] / 20000;
+    g.setAttribute('position', new THREE.BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.BufferAttribute(raw(d[s].n, Int16Array), 3, true)); g.setAttribute('uv', new THREE.BufferAttribute(raw(d[s].u, Uint16Array), 2, true)); g.setIndex(new THREE.BufferAttribute(raw(d[s].i, Uint16Array), 1));
+    shirt.add(new THREE.Mesh(g, m), new THREE.Mesh(g, inner));
+  }
+  setTimeout(() => $('load')?.remove(), 4000);
+}).catch(() => { $('load').textContent = 'The jerseys did not load. Please refresh the page.'; });
+const h = location.hash.slice(1).split('/'), i0 = KITS.findIndex(k => k.key === h[0]); if (i0 > 0) show(i0); if (VIEWS[h[1]]) go(h[1], true);
+const ease = x => 1 - Math.pow(1 - x, 3);
+(function frame(now = performance.now()) {
+  if (tween) { const k = Math.min(1, (now - tween.t0) / 800), e = ease(Math.max(0, k)); camera.position.lerpVectors(tween.p0, tween.p1, e); const min = dist * .4; if (camera.position.length() < min) camera.position.setLength(min); controls.target.lerpVectors(tween.q0, tween.q1, e); if (k >= 1) tween = null; }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
